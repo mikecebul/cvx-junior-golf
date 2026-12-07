@@ -3,14 +3,19 @@ import { ContactForm } from './ContactForm'
 import { DynamicForm } from './DynamicForm'
 import Container from '@/components/Container'
 import { RegistrationForm } from './RegistrationForm'
-import { publicRegistrationSeason, registrationClosedMessage } from '@/utilities/publicRegistration'
+import {
+  getPublicRegistrationSeason,
+  registrationClosedMessage,
+} from '@/utilities/publicRegistration'
+import { getPayload } from 'payload'
+import configPromise from '@payload-config'
 
 export type PostError = {
   message: string
   status?: string
 }
 
-export const FormBlockRouter = (props: FormBlock & { nested?: boolean }) => {
+export const FormBlockRouter = async (props: FormBlock & { nested?: boolean }) => {
   const { form, nested } = props
   const { formType } = typeof form !== 'string' ? form : {}
 
@@ -37,8 +42,10 @@ export const FormBlockRouter = (props: FormBlock & { nested?: boolean }) => {
       )
     }
     if (form.form === 'registration') {
-      const registration = publicRegistrationSeason ? (
-        <RegistrationForm {...props} season={publicRegistrationSeason} />
+      const payload = await getPayload({ config: configPromise })
+      const season = await getPublicRegistrationSeason(payload)
+      const registration = season ? (
+        <RegistrationForm {...props} season={season} />
       ) : (
         <section>
           <h1 className="mb-4 text-3xl font-semibold">Junior Golf Registration</h1>

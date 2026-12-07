@@ -211,6 +211,16 @@ export interface Page {
   publishedAt?: string | null;
   slug?: string | null;
   slugLock?: boolean | null;
+  registration?: {
+    /**
+     * Publish this page to open or close registration and payment.
+     */
+    enabled?: boolean | null;
+    /**
+     * Enter the four-digit season year (for example, 2027).
+     */
+    season?: number | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1211,6 +1221,12 @@ export interface PagesSelect<T extends boolean = true> {
   publishedAt?: T;
   slug?: T;
   slugLock?: T;
+  registration?:
+    | T
+    | {
+        enabled?: T;
+        season?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

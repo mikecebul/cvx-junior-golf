@@ -6,7 +6,10 @@ import { headers } from 'next/headers'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import { checkRole } from '@/access/checkRole'
-import { publicRegistrationSeason, registrationClosedMessage } from '@/utilities/publicRegistration'
+import {
+  getPublicRegistrationSeason,
+  registrationClosedMessage,
+} from '@/utilities/publicRegistration'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   //@ts-ignore
@@ -48,8 +51,10 @@ const createSession = async (
 }
 
 export const createCheckoutSession = async (registrationIds: string[], price: number) => {
-  if (!publicRegistrationSeason) return { error: registrationClosedMessage }
-  return createSession(registrationIds, price, publicRegistrationSeason)
+  const payload = await getPayload({ config: configPromise })
+  const season = await getPublicRegistrationSeason(payload)
+  if (!season) return { error: registrationClosedMessage }
+  return createSession(registrationIds, price, season)
 }
 
 export const createStaffCheckoutSession = async (registrationIds: string[], price: number) => {

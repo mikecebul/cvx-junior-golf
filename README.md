@@ -65,13 +65,15 @@ This project is licensed under the MIT License. See the LICENSE file for more de
 
 ### Opening or closing Junior Golf registration
 
-In `src/utilities/publicRegistration.ts`, leave `publicRegistrationSeason` set to
-`null` during the off-season. The registration page then shows a closed notice,
-and the server rejects new public registrations and checkout requests. Staff
-can still manage records and create links for existing registrations.
+In Payload admin, open **Pages → Register** and find **Registration** in the
+sidebar. Turn off **Enable public registration** and publish the page to close
+registration. New public registrations are closed by default until the switch
+is turned on and published. Staff can still manage existing records and create
+payment links for them.
 
-After the association confirms the opening, update the home page and schedule in
-Payload, review the fees and waivers on the registration form, and set
-`publicRegistrationSeason` to the confirmed year (for example, `'2027'`).
-Deploy the change to reopen. The public form title, saved registrations, and
-Stripe Checkout name all use that year, regardless of the calendar date.
+To reopen, set **Registration season** to the confirmed four-digit year (for
+example, `2027`), turn on **Enable public registration**, and publish. Check
+the fees, waivers, schedule, and any dates in the editable form intro before
+publishing. The published year determines the stored year and Stripe Checkout
+label regardless of the calendar date. Saving a draft does not change public
+registration. No redeploy is needed to change these settings.

@@ -25,6 +25,7 @@ import { Layout } from '@/blocks/Layout/config'
 import { NewTwoColumnLayout } from '@/blocks/NewTwoColumnLayout/config'
 import { revalidateDelete } from './hooks/revalidateDelete'
 import { editorOrHigher } from '@/access/editorOrHigher'
+import { isRegistrationYear, registrationPageSlug } from '@/utilities/publicRegistration'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -138,6 +139,39 @@ export const Pages: CollectionConfig = {
       },
     },
     ...slugField(),
+    {
+      name: 'registration',
+      type: 'group',
+      label: 'Registration',
+      admin: {
+        position: 'sidebar',
+        condition: (data) => data.slug === registrationPageSlug,
+      },
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          label: 'Enable public registration',
+          defaultValue: false,
+          admin: {
+            description: 'Publish this page to open or close registration and payment.',
+          },
+        },
+        {
+          name: 'season',
+          type: 'number',
+          label: 'Registration season',
+          admin: {
+            condition: (_, siblingData) => Boolean(siblingData.enabled),
+            description: 'Enter the four-digit season year (for example, 2027).',
+          },
+          validate: (value, { siblingData }) =>
+            !siblingData.enabled ||
+            isRegistrationYear(value) ||
+            'Enter a four-digit season year to open registration.',
+        },
+      ],
+    },
   ],
   hooks: {
     afterChange: [revalidatePage],
