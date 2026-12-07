@@ -62,3 +62,16 @@ For questions or issues, please open a GitHub issue or contact me on Discord.
 ## License
 
 This project is licensed under the MIT License. See the LICENSE file for more details.
+
+### Opening or closing Junior Golf registration
+
+In `src/utilities/publicRegistration.ts`, leave `publicRegistrationSeason` set to
+`null` during the off-season. The registration page then shows a closed notice,
+and the server rejects new public registrations and checkout requests. Staff
+can still manage records and create links for existing registrations.
+
+After the association confirms the opening, update the home page and schedule in
+Payload, review the fees and waivers on the registration form, and set
+`publicRegistrationSeason` to the confirmed year (for example, `'2027'`).
+Deploy the change to reopen. The public form title, saved registrations, and
+Stripe Checkout name all use that year, regardless of the calendar date.

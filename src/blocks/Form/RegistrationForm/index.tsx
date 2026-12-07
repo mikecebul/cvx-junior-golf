@@ -22,7 +22,7 @@ const getPrice = (numPlayers: number) => {
   return 0
 }
 
-export const RegistrationForm = ({ form: payloadForm, enableIntro, introContent }: FormBlock) => {
+export const RegistrationForm = ({ form: payloadForm, season }: FormBlock & { season: string }) => {
   const { confirmationMessage, confirmationType } =
     typeof payloadForm === 'object' ? payloadForm : {}
 
@@ -43,9 +43,11 @@ export const RegistrationForm = ({ form: payloadForm, enableIntro, introContent 
 
   return (
     <div className="w-full max-w-2xl">
-      {enableIntro && introContent && (
-        <RichText className="mb-8 lg:mb-12" data={introContent} enableGutter={false} />
-      )}
+      <h1 className="mb-4 text-3xl font-semibold">Register for the {season} Season</h1>
+      <p className="mb-8">
+        Enter information for at least one parent and up to four players. Registration is $75 for
+        the first player, $50 for the second, and $25 each for the third and fourth.
+      </p>
       <Card className="@container">
         <form
           onSubmit={(e) => {

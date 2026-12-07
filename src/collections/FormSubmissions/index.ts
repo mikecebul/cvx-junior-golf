@@ -1,4 +1,5 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
+import { publicRegistrationSeason, registrationClosedMessage } from '@/utilities/publicRegistration'
 import { sendEmail } from './sendEmail'
 
 export const FormSubmissions: CollectionConfig = {
@@ -29,6 +30,19 @@ export const FormSubmissions: CollectionConfig = {
     },
   ],
   hooks: {
+    beforeChange: [
+      async ({ data, operation, req }) => {
+        if (operation !== 'create' || publicRegistrationSeason || typeof data.form !== 'string') {
+          return data
+        }
+
+        const form = await req.payload.findByID({ collection: 'forms', id: data.form, req })
+        if (form.formType === 'static' && form.form === 'registration') {
+          throw new APIError(registrationClosedMessage, 403)
+        }
+        return data
+      },
+    ],
     afterChange: [(data) => sendEmail(data)],
   },
 }

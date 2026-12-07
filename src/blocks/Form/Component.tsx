@@ -3,6 +3,7 @@ import { ContactForm } from './ContactForm'
 import { DynamicForm } from './DynamicForm'
 import Container from '@/components/Container'
 import { RegistrationForm } from './RegistrationForm'
+import { publicRegistrationSeason, registrationClosedMessage } from '@/utilities/publicRegistration'
 
 export type PostError = {
   message: string
@@ -29,19 +30,25 @@ export const FormBlockRouter = (props: FormBlock & { nested?: boolean }) => {
       if (nested) return <ContactForm {...props} />
       return (
         <Container>
-        <div className="mx-auto max-w-2xl">
-          <ContactForm {...props} />
-        </div>
+          <div className="mx-auto max-w-2xl">
+            <ContactForm {...props} />
+          </div>
         </Container>
       )
     }
     if (form.form === 'registration') {
-      if (nested) return <RegistrationForm {...props} />
+      const registration = publicRegistrationSeason ? (
+        <RegistrationForm {...props} season={publicRegistrationSeason} />
+      ) : (
+        <section>
+          <h1 className="mb-4 text-3xl font-semibold">Junior Golf Registration</h1>
+          <p>{registrationClosedMessage}</p>
+        </section>
+      )
+      if (nested) return registration
       return (
         <Container>
-        <div className="mx-auto max-w-2xl">
-          <RegistrationForm {...props} />
-          </div>
+          <div className="mx-auto max-w-2xl">{registration}</div>
         </Container>
       )
     }

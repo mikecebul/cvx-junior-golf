@@ -1,9 +1,21 @@
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
 import { editorOrHigher } from '@/access/editorOrHigher'
-import { CollectionConfig, FieldHook } from 'payload'
+import { APIError, type CollectionConfig, type FieldHook } from 'payload'
 import { getCurrentRegistrationYear } from '@/utilities/registrationYear'
+import { checkRole } from '@/access/checkRole'
+import { publicRegistrationSeason, registrationClosedMessage } from '@/utilities/publicRegistration'
 
-const ensureRegistrationYear: FieldHook = ({ value }) => {
+const ensureRegistrationYear: FieldHook = ({ operation, req, value }) => {
+  if (operation === 'create' && !checkRole(['editor', 'admin', 'superAdmin'], req.user)) {
+    if (!publicRegistrationSeason) throw new APIError(registrationClosedMessage, 403)
+    // Public registrations always carry the configured season, regardless of browser date or input.
+    return publicRegistrationSeason
+  }
+
+  if (operation === 'create' && !value && publicRegistrationSeason) {
+    return publicRegistrationSeason
+  }
+
   if (typeof value === 'string' && value.trim() !== '') {
     return value
   }
