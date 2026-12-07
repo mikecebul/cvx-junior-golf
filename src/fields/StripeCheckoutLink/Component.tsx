@@ -5,7 +5,7 @@ import { useDocumentInfo, useFormFields } from '@payloadcms/ui'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { createCheckoutSession } from '@/plugins/stripe/createCheckoutSession'
+import { createStaffCheckoutSession } from '@/plugins/stripe/createCheckoutSession'
 
 const getPrice = (numPlayers: number) => {
   if (numPlayers === 1) return 75
@@ -32,17 +32,21 @@ const StripeCheckoutLink: React.FC = () => {
       return
     }
 
-    const allRegistrationIds = [id as string, ...(relatedRegistrations.value as string[])]
-    const price = getPrice(allRegistrationIds.length)
+    try {
+      const allRegistrationIds = [id as string, ...((relatedRegistrations.value as string[]) || [])]
+      const price = getPrice(allRegistrationIds.length)
+      const session = await createStaffCheckoutSession(allRegistrationIds, price)
 
-    const session = await createCheckoutSession(allRegistrationIds, price)
-
-    if (session?.url) {
-      setUrl(session.url)
-    } else {
+      if (session?.url) {
+        setUrl(session.url)
+      } else {
+        setError(session?.error || 'Failed to generate checkout link.')
+      }
+    } catch {
       setError('Failed to generate checkout link.')
+    } finally {
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   const handleCopyClick = () => {

@@ -62,3 +62,18 @@ For questions or issues, please open a GitHub issue or contact me on Discord.
 ## License
 
 This project is licensed under the MIT License. See the LICENSE file for more details.
+
+### Opening or closing Junior Golf registration
+
+In Payload admin, open **Pages → Register** and find **Registration** in the
+sidebar. Turn off **Enable public registration** and publish the page to close
+registration. New public registrations are closed by default until the switch
+is turned on and published. Staff can still manage existing records and create
+payment links for them.
+
+To reopen, set **Registration season** to the confirmed four-digit year (for
+example, `2027`), turn on **Enable public registration**, and publish. Check
+the fees, waivers, schedule, and any dates in the editable form intro before
+publishing. The published year determines the stored year and Stripe Checkout
+label regardless of the calendar date. Saving a draft does not change public
+registration. No redeploy is needed to change these settings.
